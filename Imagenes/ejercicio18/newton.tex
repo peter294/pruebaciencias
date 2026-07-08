@@ -1,0 +1,123 @@
+\documentclass[border=10pt,tikz]{standalone}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+
+\begin{document}
+
+\begin{tikzpicture}
+
+    \draw [very thick](0,0) rectangle (1,0.8);
+    \draw [->,thick,>=latex] (1,0.4) -- (4,0.4) node[midway,above] {$\vec{F}=10\,\text{N}$};
+    \draw [->,thick,>=latex] (0,0.4) -- (-1.5,0.4) node[midway,above] {$\vec{N}=2\,\text{N}$};
+    \draw [thick] (-2,-0.2)--(5,-0.2);
+    \node at (0.5,0.4)  {$5\,\text{kg}$};
+   
+\end{tikzpicture}
+
+% \vspace{0.5cm}
+
+% \fbox{I.$NaCl$ \hspace{0.2cm} 
+% II.$H_3PO_4$ \hspace{0.2cm}
+% III. $SO_2$  \hspace{0.2cm}
+% IV. $KOH$
+% }
+
+\begin{tikzpicture}[>=stealth, thick]
+    % Definición de puntos
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (4,1);
+    \coordinate (B) at (1,2.5);
+    \coordinate (C) at (5,3.5); % Suma de A + B
+
+    % Líneas punteadas del paralelogramo
+    \draw[dashed, gray] (A) -- (C);
+    \draw[dashed, gray] (B) -- (C);
+
+    % Vectores originales
+    \draw[->, blue, very thick] (O) -- (A) node[midway, below right] {$\vec{u}$};
+    \draw[->, red, very thick] (O) -- (B) node[midway, left] {$\vec{v}$};
+
+    % La Diagonal (Vector Resultante)
+    \draw[->, purple, ultra thick] (O) -- (C) ;%node[midway, above left] {$\vec{R} = \vec{u} + \vec{v}$};
+
+    % Ángulo
+    \draw (0.5,0.12) arc (15:68:0.5);
+    \node at (0.4,0.6) {$\theta$};
+
+    % Etiquetas de puntos
+    \fill (O) circle (1.5pt) node[below left] {Origen};
+\end{tikzpicture}
+
+\begin{tikzpicture}[>=stealth, thick]
+    % Definición de parámetros
+    % Supongamos que la magnitud de los vectores originales es 3 unidades
+    \def\magnitud{3}
+
+    % Puntos clave
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (\magnitud, 0);     % Vector Horizontal (Eje x)
+    \coordinate (B) at (0, \magnitud);     % Vector Vertical (Eje y)
+    \coordinate (C) at (\magnitud, \magnitud); % Punto final de la resultante (Vértice opuesto)
+
+    % Guías punteadas para formar el CUADRADO (paralelogramo especial)
+    \draw[dashed, gray] (A) -- (C);
+    \draw[dashed, gray] (B) -- (C);
+
+    % Vectores Originales (Igual magnitud y 90°)
+    \draw[->, blue, very thick] (O) -- (A) node[midway, below] {$\vec{u}$ ($F$)};
+    \draw[->, blue, very thick] (O) -- (B) node[midway, left] {$\vec{v}$ ($F$)};
+
+    % Vector Resultante (Diagonal)
+    \draw[->, red, ultra thick] (O) -- (C) node[midway, above left, xshift=-1mm] {$\vec{R}$};
+
+    % Indicación del ángulo de 90° entre los originales
+    \draw (0.4,0) -- (0.4,0.4) -- (0,0.4); % Símbolo de ángulo recto
+
+    % Indicación del ángulo de 45° que forma la resultante
+    % Lo dibujamos con respecto al vector u (horizontal)
+    \draw (1.0, 0) arc (0:45:1.0);
+    \node at (1.3, 0.4) {$45^\circ$};
+
+    % Etiquetas de las longitudes (opcional, para dar claridad)
+    % \node[anchor=north] at (\magnitud/2, -0.2) {magnitud $= F$};
+    % \node[anchor=east, rotate=90] at (-0.2, \magnitud/2) {magnitud $= F$};
+
+    % Etiqueta de la magnitud resultante
+    % \node[anchor=south, color=red] at (C) {Magnitud $= F\sqrt{2}$};
+
+    % Punto de origen
+    \fill (O) circle (1.5pt) node[below left] {Origen};
+\end{tikzpicture}
+
+
+\begin{tikzpicture}[>=stealth, thick]
+    % Definición de puntos de la cadena de vectores
+    \coordinate (O) at (0,0);      % Inicio
+    \coordinate (A) at (2,1);      % Fin del vector 1
+    \coordinate (B) at (3,3);      % Fin del vector 2
+    \coordinate (C) at (5,2.5);    % Fin del vector 3 (Extremo final)
+
+    % Vectores sumandos (uno tras otro)
+    \draw[->, blue, very thick] (O) -- (A) node[midway, above left] {$\vec{v}_1$};
+    \draw[->, blue, very thick] (A) -- (B) node[midway, left] {$\vec{v}_2$};
+    \draw[->, blue, very thick] (B) -- (C) node[midway, above right] {$\vec{v}_3$};
+
+    % Vector Resultante (Desde el inicio del 1° hasta el final del último)
+    \draw[->, red, ultra thick] (O) -- (C) node[midway, below] {$\vec{R} = \vec{v}_1 + \vec{v}_2 + \vec{v}_3$};
+
+    % Etiquetas decorativas
+    \fill[black] (O) circle (2pt) node[below left] {Punto inicial};
+    \fill[black] (C) circle (2pt) node[right] {Extremo final};
+    
+    % Nota aclaratoria
+    \node[draw, fill=yellow!10, text width=4cm, font=\small] at (1,-1.5) {
+        La resultante \textbf{cierra} el polígono desde el origen hasta la última punta.
+    };
+\end{tikzpicture}
+
+
+
+
+\end{document}

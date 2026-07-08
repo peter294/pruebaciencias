@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pruebas Nacionales · Ciencias de la Naturaleza</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.png" type="image/png">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']] },
+    startup: { typeset: false }   // tipificamos manualmente
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<!-- ⭐ AQUÍ VA GOOGLE ANALYTICS -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-G06P3J9F8N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-G06P3J9F8N');
+  </script>
+</head>
+<body>
+
+<!-- ══ ENTRADA ═══════════════════════════════════════════════════════ -->
+<div id="screen-entrada" class="screen active">
+  <div class="entrada-wrap">
+    <div class="logo-row">
+      <div class="logo-pill">🏛️MINERD</div>
+      <div class="logo-txt">República Dominicana</div>
+    </div>
+    <div class="hero">
+      <h1>Pruebas Nacionales<br/><em>Sistema de Familarización </em></h1>
+      <p>Estrategia de familiarización · Segundo Ciclo Educación Secundaria</p>
+    </div>
+    <div class="form-card">
+      <div class="fg">
+        <label class="flbl">Nombre del estudiante</label>
+        <input class="finput" id="inp-nombre" type="text"
+          placeholder="Escribe tu nombre completo" oninput="checkReady()"/>
+      </div>
+      <div class="fg">
+        <label class="flbl">Selecciona la prueba</label>
+        <div class="prueba-grid" id="prueba-grid"></div>
+      </div>
+      <button class="btn-start" id="btn-start" disabled onclick="startExam()">
+        Comenzar prueba →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EXAMEN ════════════════════════════════════════════════════════ -->
+<div id="screen-examen" class="screen">
+  <div class="topbar">
+    <div class="tb-l">
+      <div class="tb-name" id="tb-name">—</div>
+      <div class="tb-prueba" id="tb-prueba">—</div>
+    </div>
+    <div class="tb-c">
+      <div class="pb-wrap"><div class="pb-fill" id="pb-fill" style="width:0%"></div></div>
+      <div class="pb-txt" id="pb-txt">0 / 0</div>
+    </div>
+    <button class="btn-entregar" onclick="confirmEntregar()">Entregar prueba</button>
+  </div>
+  <div class="qdots" id="qdots"></div>
+  <div class="exam-body" id="exam-body"></div>
+</div>
+
+<!-- ══ RESULTADO ══════════════════════════════════════════════════════ -->
+<div id="screen-resultado" class="screen">
+  <div class="res-wrap">
+    <div class="res-hero">
+      <div class="res-badge" id="res-badge">—</div>
+      <div class="res-ring-wrap">
+        <svg class="res-ring-svg" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="60" fill="none" stroke="#e2e6ef" stroke-width="14"/>
+          <circle id="ring-arc" cx="75" cy="75" r="60" fill="none"
+            stroke="#2563eb" stroke-width="14" stroke-linecap="round"
+            stroke-dasharray="377" stroke-dashoffset="377"
+            style="transition:stroke-dashoffset 1s ease,stroke .4s"/>
+        </svg>
+        <div class="res-ring-inner">
+          <div class="res-n" id="res-n">—</div>
+          <div class="res-d" id="res-d">—</div>
+        </div>
+      </div>
+      <div class="res-name" id="res-name">—</div>
+      <div class="res-sub"  id="res-sub">—</div>
+    </div>
+    <div class="rbd">
+      <div class="rbd-hd">
+        <span style="text-align:center">#</span>
+        <span>Pregunta</span>
+        <span style="text-align:center">Resultado</span>
+      </div>
+      <div id="rbd-body"></div>
+    </div>
+    <div class="res-actions">
+      <button class="btn-act sec" onclick="goReview()">Ver mis respuestas</button>
+      <button class="btn-act pri" onclick="goHome()">Nueva prueba</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ REVISIÓN ════════════════════════════════════════════════════════ -->
+<div id="screen-revision" class="screen">
+  <div class="rev-top">
+    <button class="btn-back" onclick="goResult()">← Volver</button>
+    <h2>Mis respuestas · <span id="rev-title">—</span></h2>
+  </div>
+  <div class="rev-body" id="rev-body"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
